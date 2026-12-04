@@ -1,0 +1,57 @@
+---
+export interface SpecItem {
+	label: string;
+	value: string;
+}
+
+interface Props {
+	specs?: SpecItem[];
+}
+
+const {
+	specs = [
+		{ label: 'Material', value: 'Alumínio Aeroespacial 6061-T6' },
+		{ label: 'Peso', value: '14 g' },
+		{ label: 'Ponta', value: '0.3 mm (carboneto de tungstênio)' },
+		{ label: 'Sistema de Tinta', value: 'Fluxo Híbrido de baixa viscosidade' },
+		{ label: 'Grip', value: 'Micro-usinado a laser (Ra 0.8 µm)' },
+		{ label: 'Dimensões', value: '138 × 9.2 mm' },
+	],
+} = Astro.props;
+---
+
+<section
+	id="specs-table"
+	class="relative z-20 bg-black text-white py-16 md:py-24 border-t border-white/10 selection:bg-white selection:text-black"
+>
+	<div class="max-w-4xl mx-auto px-6">
+		<div class="mb-10 reveal-up">
+			<span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500 block mb-3">
+				Ficha Técnica
+			</span>
+			<h2 class="font-display text-3xl md:text-5xl font-medium tracking-tight text-white">
+				Especificações.
+			</h2>
+		</div>
+
+		<table class="w-full border-t border-white/15 reveal-up delay-200">
+			<tbody class="divide-y divide-white/10">
+				{
+					specs.map((spec) => (
+						<tr class="transition-colors hover:bg-white/[0.03]">
+							<th
+								scope="row"
+								class="py-4 pr-6 text-left font-normal text-sm text-stone-400"
+							>
+								{spec.label}
+							</th>
+							<td class="py-4 text-right font-mono text-sm text-white">
+								{spec.value}
+							</td>
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+</section>

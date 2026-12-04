@@ -1,0 +1,98 @@
+---
+interface Props {
+	words?: string[];
+}
+
+const {
+	words = [
+		'Precisão',
+		'Fluxo',
+		'Equilíbrio',
+		'Engenharia',
+		'Silêncio',
+		'Leveza',
+		'Traço',
+		'Pureza',
+		'Elegância',
+		'Maestria',
+	],
+} = Astro.props;
+---
+
+<section
+	aria-label="Essência Artools Precision"
+	class="relative z-20 bg-black text-white m-0 py-3 md:py-4 overflow-hidden border-y border-white/10 select-none"
+>
+	<!-- Edge Fades -->
+	<div class="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-28 bg-gradient-to-r from-black to-transparent z-10">
+	</div>
+	<div class="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-28 bg-gradient-to-l from-black to-transparent z-10">
+	</div>
+
+	<div class="marquee-wrapper flex flex-nowrap whitespace-nowrap w-max">
+		<div class="marquee-track flex flex-nowrap items-center shrink-0">
+			{
+				words.map((word) => (
+					<span class="inline-flex items-center shrink-0 whitespace-nowrap">
+						<span class="font-luxury italic font-light text-xl md:text-2xl leading-none text-white/90 px-4 md:px-6 tracking-[0.04em]">
+							{word}
+						</span>
+						<span class="text-white/25 text-[10px]" aria-hidden="true">
+							&bull;
+						</span>
+					</span>
+				))
+			}
+		</div>
+
+		<div class="marquee-track flex flex-nowrap items-center shrink-0" aria-hidden="true">
+			{
+				words.map((word) => (
+					<span class="inline-flex items-center shrink-0 whitespace-nowrap">
+						<span class="font-luxury italic font-light text-xl md:text-2xl leading-none text-white/90 px-4 md:px-6 tracking-[0.04em]">
+							{word}
+						</span>
+						<span class="text-white/25 text-[10px]">&bull;</span>
+					</span>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	@keyframes marquee-scroll {
+		0% {
+			transform: translateX(0);
+		}
+
+		100% {
+			transform: translateX(-50%);
+		}
+	}
+
+	.marquee-wrapper {
+		display: flex;
+		flex-wrap: nowrap;
+		width: max-content;
+		animation: marquee-scroll 65s linear infinite;
+		will-change: transform;
+	}
+
+	.marquee-track {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		flex-shrink: 0;
+	}
+
+	.marquee-wrapper:hover {
+		animation-play-state: paused;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.marquee-wrapper {
+			animation: none;
+		}
+	}
+</style>

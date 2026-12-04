@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard, { type Props as Product } from '../components/ProductCard.astro';
+
+const products: Product[] = [
+	{
+		code: 'AT-01',
+		name: 'Artools Precision 01',
+		spec: '0.3 mm • Alumínio 6061-T6 • 14 g',
+		finish: 'Prata CNC',
+		image: '/assets/catalog/pen-01-precision.jpg',
+		description:
+			'Ponta ultrafina em carboneto de tungstênio para escrita precisa, esboços técnicos e controle absoluto.',
+	},
+	{
+		code: 'AT-02',
+		name: 'Artools Precision Ti',
+		spec: '0.5 mm • Titânio Grau 5 • 18 g',
+		finish: 'Titânio Bruto',
+		image: '/assets/catalog/pen-02-titanium.jpg',
+		description:
+			'Chassi usinado em titânio escovado com alta resistência estrutural e fluxo híbrido contínuo.',
+	},
+	{
+		code: 'AT-03',
+		name: 'Artools Carbon Matte',
+		spec: '0.4 mm • Fibra de Carbono • 11 g',
+		finish: 'Preto Fosco',
+		image: '/assets/catalog/pen-03-carbon.jpg',
+		description:
+			'Construção ultraleve com centro de gravidade neutro, pensada para longas sessões sem fadiga.',
+	},
+	{
+		code: 'AT-04',
+		name: 'Artools Studio Gel',
+		spec: '0.5 mm • Latão Anodizado • 24 g',
+		finish: 'Grafite',
+		image: '/assets/catalog/pen-04-studio-gel.jpg',
+		description:
+			'Tinta gel pigmentada de secagem instantânea, resistente à água e ideal para escrita rápida.',
+	},
+	{
+		code: 'AT-05',
+		name: 'Artools Architect 0.2',
+		spec: '0.2 mm • Aço Inox 316L • 16 g',
+		finish: 'Aço Polido',
+		image: '/assets/catalog/pen-05-architect.jpg',
+		description:
+			'Traço microscópico calibrado para plantas, desenhos arquitetônicos e hachuras de alta definição.',
+	},
+	{
+		code: 'AT-06',
+		name: 'Artools Stealth Black',
+		spec: '0.5 mm • Alumínio DLC • 15 g',
+		finish: 'Obsidian DLC',
+		image: '/assets/catalog/pen-06-stealth.jpg',
+		description:
+			'Revestimento antirreflexo Diamond-Like Carbon com mecanismo retrátil de clique silencioso.',
+	},
+	{
+		code: 'AT-07',
+		name: 'Artools Copper Edition',
+		spec: '0.7 mm • Cobre Sólido • 29 g',
+		finish: 'Cobre Natural',
+		image: '/assets/catalog/pen-07-copper.jpg',
+		description:
+			'Desenvolve pátina exclusiva com o uso diário, unindo peso equilibrado e traço macio.',
+	},
+	{
+		code: 'AT-08',
+		name: 'Artools Pocket Mini',
+		spec: '0.5 mm • Alumínio CNC • 9 g',
+		finish: 'Areia Anodizada',
+		image: '/assets/catalog/pen-08-pocket-mini.jpg',
+		description:
+			'Formato compacto de 105 mm com fechamento magnético para cadernos de bolso e viagens.',
+	},
+	{
+		code: 'AT-09',
+		name: 'Artools Calligraphy Pro',
+		spec: '1.0 mm • Titânio + Resina • 21 g',
+		finish: 'Ônix',
+		image: '/assets/catalog/pen-09-calligraphy.jpg',
+		description:
+			'Ponta chanfrada de precisão suíça para variações expressivas de espessura em cada traço.',
+	},
+];
+---
+
+<Layout title="Catálogo | Precision Series">
+	<main class="min-h-screen bg-[#EAEAE5] pt-32 pb-24">
+		<div class="max-w-[1440px] mx-auto px-6 md:px-24">
+			<!-- Header -->
+			<div class="mb-16">
+				<div class="inline-flex items-center gap-2 mb-5">
+					<span class="w-1.5 h-1.5 bg-stone-900 rounded-full"></span>
+					<span class="text-xs font-mono uppercase tracking-[0.2em] text-stone-500">
+						Precision Collection
+					</span>
+				</div>
+				<h1 class="font-display text-5xl md:text-6xl font-medium tracking-tight text-stone-900 mb-4">
+					Catálogo de <span class="text-stone-400">Canetas.</span>
+				</h1>
+				<p class="text-stone-600 text-lg font-light max-w-2xl leading-relaxed">
+					Explore os 9 modelos da linha Artools Precision Series. Cadastre-se para ser avisado assim que o
+					próximo lote estiver disponível.
+				</p>
+			</div>
+
+			<!-- Product Grid (3x3) -->
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+				{products.map((product) => <ProductCard {...product} />)}
+			</div>
+		</div>
+	</main>
+</Layout>

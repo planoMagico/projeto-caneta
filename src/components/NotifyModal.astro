@@ -1,0 +1,160 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+	productName: string;
+	productCode?: string;
+}
+
+const { productName, productCode = 'AT-01' } = Astro.props;
+---
+
+<div
+	id="notify-modal"
+	role="dialog"
+	aria-modal="true"
+	aria-labelledby="notify-modal-title"
+	class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-black/60 backdrop-blur-sm"
+>
+	<div
+		class="relative w-full max-w-md bg-white border border-stone-300 rounded-sm p-8 text-stone-900"
+		data-notify-panel
+	>
+		<button
+			type="button"
+			data-close-notify
+			aria-label="Fechar"
+			class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center text-stone-400 hover:text-stone-900 transition-colors"
+		>
+			<iconify-icon icon="solar:close-circle-linear" class="text-xl"></iconify-icon>
+		</button>
+
+		<span class="block text-[11px] font-mono uppercase tracking-[0.2em] text-stone-400 mb-2">
+			{productCode} &bull; Lista de Espera
+		</span>
+		<h2 id="notify-modal-title" class="font-display text-2xl font-medium tracking-tight text-stone-900 mb-2">
+			Avise-me quando chegar.
+		</h2>
+		<p class="text-sm text-stone-500 font-light leading-relaxed mb-6">
+			Informe seus dados para ser notificado assim que o próximo lote da <strong class="font-medium text-stone-800">{productName}</strong> estiver disponível.
+		</p>
+
+		<form id="notify-form" class="space-y-4">
+			<div>
+				<label for="notify-name" class="block text-[11px] font-mono uppercase tracking-[0.15em] text-stone-500 mb-1.5">
+					Nome
+				</label>
+				<input
+					id="notify-name"
+					name="name"
+					type="text"
+					required
+					placeholder="Seu nome"
+					class="w-full px-3.5 py-2.5 text-sm bg-[#EAEAE5]/40 border border-stone-300 rounded-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 transition-colors"
+				/>
+			</div>
+
+			<div>
+				<label for="notify-phone" class="block text-[11px] font-mono uppercase tracking-[0.15em] text-stone-500 mb-1.5">
+					Telefone
+				</label>
+				<input
+					id="notify-phone"
+					name="phone"
+					type="tel"
+					required
+					placeholder="(00) 00000-0000"
+					class="w-full px-3.5 py-2.5 text-sm bg-[#EAEAE5]/40 border border-stone-300 rounded-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 transition-colors"
+				/>
+			</div>
+
+			<div>
+				<label for="notify-email" class="block text-[11px] font-mono uppercase tracking-[0.15em] text-stone-500 mb-1.5">
+					E-mail
+				</label>
+				<input
+					id="notify-email"
+					name="email"
+					type="email"
+					required
+					placeholder="voce@exemplo.com"
+					class="w-full px-3.5 py-2.5 text-sm bg-[#EAEAE5]/40 border border-stone-300 rounded-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-stone-900 transition-colors"
+				/>
+			</div>
+
+			<div class="pt-2">
+				<Button variant="primary" type="submit" class="w-full">
+					Confirmar cadastro
+				</Button>
+			</div>
+		</form>
+
+		<div id="notify-success" class="hidden pt-2">
+			<div class="border border-stone-200 bg-[#EAEAE5]/50 rounded-sm p-4 mb-6">
+				<p class="text-xs font-mono uppercase tracking-[0.15em] text-stone-500 mb-1">
+					Cadastro confirmado
+				</p>
+				<p class="text-sm text-stone-700 leading-relaxed">
+					Avisaremos no seu e-mail assim que a {productName} voltar ao estoque.
+				</p>
+			</div>
+			<Button variant="secondary" type="button" data-close-notify class="w-full">
+				Fechar
+			</Button>
+		</div>
+	</div>
+</div>
+
+<script is:inline>
+	const initNotifyModal = () => {
+		const modal = document.getElementById('notify-modal');
+		const form = document.getElementById('notify-form');
+		const successBox = document.getElementById('notify-success');
+		if (!modal || !form || !successBox) return;
+
+		const openModal = () => {
+			form.classList.remove('hidden');
+			successBox.classList.add('hidden');
+			form.reset();
+			modal.classList.remove('hidden');
+			modal.classList.add('flex');
+			document.body.style.overflow = 'hidden';
+		};
+
+		const closeModal = () => {
+			modal.classList.add('hidden');
+			modal.classList.remove('flex');
+			document.body.style.overflow = '';
+		};
+
+		document.querySelectorAll('[data-open-notify]').forEach((btn) => {
+			btn.addEventListener('click', openModal);
+		});
+
+		modal.querySelectorAll('[data-close-notify]').forEach((btn) => {
+			btn.addEventListener('click', closeModal);
+		});
+
+		modal.addEventListener('click', (e) => {
+			if (e.target === modal) closeModal();
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+				closeModal();
+			}
+		});
+
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			form.classList.add('hidden');
+			successBox.classList.remove('hidden');
+		});
+	};
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initNotifyModal);
+	} else {
+		initNotifyModal();
+	}
+</script>

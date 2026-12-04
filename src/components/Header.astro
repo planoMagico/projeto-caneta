@@ -1,0 +1,114 @@
+---
+export interface NavLink {
+	label: string;
+	href: string;
+}
+
+interface Props {
+	navLinks?: NavLink[];
+}
+
+const {
+	navLinks = [
+		{ label: 'Início', href: '/' },
+		{ label: 'Catálogo', href: '/pagina-2' },
+	],
+} = Astro.props;
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+---
+
+<header class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+	<div class="absolute inset-0 bg-white/70 backdrop-blur-md border-b border-stone-200/50"></div>
+	<div class="max-w-[1440px] mx-auto px-6 py-4 relative flex justify-between items-center">
+		<!-- Minimalist Logo -->
+		<a href="/" class="flex items-center gap-2 text-stone-900 hover:opacity-75 transition-opacity">
+			<iconify-icon icon="solar:pen-new-square-linear" class="text-xl"></iconify-icon>
+			<span class="font-display font-medium tracking-tight text-base">ARTOOLS</span>
+		</a>
+
+		<!-- Nav Links -->
+		<nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-widest">
+			{
+				navLinks.map((link) => {
+					const normalizedHref = link.href.replace(/\/+$/, '') || '/';
+					const isActive = !link.href.includes('#') && currentPath === normalizedHref;
+					return (
+						<a
+							href={link.href}
+							aria-current={isActive ? 'page' : undefined}
+							class:list={[
+								'py-1 transition-colors border-b',
+								isActive
+									? 'text-stone-900 border-stone-900 font-medium'
+									: 'text-stone-500 border-transparent hover:text-stone-900',
+							]}
+						>
+							{link.label}
+						</a>
+					);
+				})
+			}
+		</nav>
+
+		<!-- Mobile Menu Toggle -->
+		<button
+			type="button"
+			id="mobile-menu-toggle"
+			aria-label="Abrir menu"
+			aria-expanded="false"
+			class="md:hidden flex items-center text-stone-900 hover:text-stone-500 transition-colors"
+		>
+			<iconify-icon icon="solar:hamburger-menu-linear" class="text-xl"></iconify-icon>
+		</button>
+	</div>
+
+	<!-- Mobile Menu -->
+	<nav
+		id="mobile-menu"
+		class="hidden md:hidden relative bg-white/95 backdrop-blur-md border-b border-stone-200 px-6 py-4"
+	>
+		<div class="flex flex-col gap-3 text-xs font-mono uppercase tracking-widest">
+			{
+				navLinks.map((link) => {
+					const normalizedHref = link.href.replace(/\/+$/, '') || '/';
+					const isActive = !link.href.includes('#') && currentPath === normalizedHref;
+					return (
+						<a
+							href={link.href}
+							aria-current={isActive ? 'page' : undefined}
+							class:list={[
+								'py-1.5 transition-colors flex items-center gap-2',
+								isActive
+									? 'text-stone-900 font-medium'
+									: 'text-stone-500 hover:text-stone-900',
+							]}
+						>
+							{isActive && <span class="w-1.5 h-1.5 bg-stone-900 rounded-full" />}
+							{link.label}
+						</a>
+					);
+				})
+			}
+		</div>
+	</nav>
+</header>
+
+<script is:inline>
+	const initMobileMenu = () => {
+		const toggle = document.getElementById('mobile-menu-toggle');
+		const menu = document.getElementById('mobile-menu');
+		if (!toggle || !menu) return;
+
+		toggle.addEventListener('click', () => {
+			const isHidden = menu.classList.toggle('hidden');
+			toggle.setAttribute('aria-expanded', String(!isHidden));
+		});
+	};
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', initMobileMenu);
+	} else {
+		initMobileMenu();
+	}
+</script>
