@@ -2,13 +2,23 @@
 import Layout from '../layouts/Layout.astro';
 import ProductCard, { type Props as Product } from '../components/ProductCard.astro';
 
+import pen01Img from '../assets/catalog/pen-01-precision.webp';
+import pen02Img from '../assets/catalog/pen-02-titanium.jpg';
+import pen03Img from '../assets/catalog/pen-03-carbon.jpg';
+import pen04Img from '../assets/catalog/pen-04-studio-gel.jpg';
+import pen05Img from '../assets/catalog/pen-05-architect.jpg';
+import pen06Img from '../assets/catalog/pen-06-stealth.jpg';
+import pen07Img from '../assets/catalog/pen-07-copper.jpg';
+import pen08Img from '../assets/catalog/pen-08-pocket-mini.jpg';
+import pen09Img from '../assets/catalog/pen-09-calligraphy.jpg';
+
 const products: Product[] = [
 	{
 		code: 'AT-01',
 		name: 'Artools Precision 01',
 		spec: '0.3 mm • Alumínio 6061-T6 • 14 g',
 		finish: 'Prata CNC',
-		image: '/assets/catalog/pen-01-precision.jpg',
+		image: pen01Img,
 		description:
 			'Ponta ultrafina em carboneto de tungstênio para escrita precisa, esboços técnicos e controle absoluto.',
 	},
@@ -17,7 +27,7 @@ const products: Product[] = [
 		name: 'Artools Precision Ti',
 		spec: '0.5 mm • Titânio Grau 5 • 18 g',
 		finish: 'Titânio Bruto',
-		image: '/assets/catalog/pen-02-titanium.jpg',
+		image: pen02Img,
 		description:
 			'Chassi usinado em titânio escovado com alta resistência estrutural e fluxo híbrido contínuo.',
 	},
@@ -26,7 +36,7 @@ const products: Product[] = [
 		name: 'Artools Carbon Matte',
 		spec: '0.4 mm • Fibra de Carbono • 11 g',
 		finish: 'Preto Fosco',
-		image: '/assets/catalog/pen-03-carbon.jpg',
+		image: pen03Img,
 		description:
 			'Construção ultraleve com centro de gravidade neutro, pensada para longas sessões sem fadiga.',
 	},
@@ -35,7 +45,7 @@ const products: Product[] = [
 		name: 'Artools Studio Gel',
 		spec: '0.5 mm • Latão Anodizado • 24 g',
 		finish: 'Grafite',
-		image: '/assets/catalog/pen-04-studio-gel.jpg',
+		image: pen04Img,
 		description:
 			'Tinta gel pigmentada de secagem instantânea, resistente à água e ideal para escrita rápida.',
 	},
@@ -44,7 +54,7 @@ const products: Product[] = [
 		name: 'Artools Architect 0.2',
 		spec: '0.2 mm • Aço Inox 316L • 16 g',
 		finish: 'Aço Polido',
-		image: '/assets/catalog/pen-05-architect.jpg',
+		image: pen05Img,
 		description:
 			'Traço microscópico calibrado para plantas, desenhos arquitetônicos e hachuras de alta definição.',
 	},
@@ -53,7 +63,7 @@ const products: Product[] = [
 		name: 'Artools Stealth Black',
 		spec: '0.5 mm • Alumínio DLC • 15 g',
 		finish: 'Obsidian DLC',
-		image: '/assets/catalog/pen-06-stealth.jpg',
+		image: pen06Img,
 		description:
 			'Revestimento antirreflexo Diamond-Like Carbon com mecanismo retrátil de clique silencioso.',
 	},
@@ -62,7 +72,7 @@ const products: Product[] = [
 		name: 'Artools Copper Edition',
 		spec: '0.7 mm • Cobre Sólido • 29 g',
 		finish: 'Cobre Natural',
-		image: '/assets/catalog/pen-07-copper.jpg',
+		image: pen07Img,
 		description:
 			'Desenvolve pátina exclusiva com o uso diário, unindo peso equilibrado e traço macio.',
 	},
@@ -71,7 +81,7 @@ const products: Product[] = [
 		name: 'Artools Pocket Mini',
 		spec: '0.5 mm • Alumínio CNC • 9 g',
 		finish: 'Areia Anodizada',
-		image: '/assets/catalog/pen-08-pocket-mini.jpg',
+		image: pen08Img,
 		description:
 			'Formato compacto de 105 mm com fechamento magnético para cadernos de bolso e viagens.',
 	},
@@ -80,7 +90,7 @@ const products: Product[] = [
 		name: 'Artools Calligraphy Pro',
 		spec: '1.0 mm • Titânio + Resina • 21 g',
 		finish: 'Ônix',
-		image: '/assets/catalog/pen-09-calligraphy.jpg',
+		image: pen09Img,
 		description:
 			'Ponta chanfrada de precisão suíça para variações expressivas de espessura em cada traço.',
 	},
@@ -109,7 +119,7 @@ const products: Product[] = [
 
 			<!-- Product Grid (3x3) -->
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-				{products.map((product) => <ProductCard {...product} />)}
+				{products.map((product, index) => <ProductCard {...product} priority={index < 3} />)}
 			</div>
 		</div>
 	</main>

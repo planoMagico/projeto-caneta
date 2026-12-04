@@ -1,9 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import ExperienceCard, { type Props as ExperienceCardData } from '../components/ExperienceCard.astro';
 import PenMarquee from '../components/PenMarquee.astro';
 import SpecsTable from '../components/SpecsTable.astro';
+import techFeatureImg from '../assets/artools_tech_feature.png';
 
 interface TechFeature {
 	number: string;
@@ -209,8 +211,8 @@ const experienceCards: ExperienceCardData[] = [
 						>
 						</div>
 
-						<img
-							src="/assets/raw_files/artools_tech_feature.png"
+						<Image
+							src={techFeatureImg}
 							alt="Artools Tech Detail"
 							class="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100 mix-blend-multiply"
 						/>
@@ -337,6 +339,10 @@ const experienceCards: ExperienceCardData[] = [
 			const preloadImages = () => {
 				for (let i = 1; i <= frameCount; i++) {
 					const img = new Image();
+					if (i === 1) {
+						img.loading = 'eager';
+						img.fetchPriority = 'high';
+					}
 					const frameNumber = i.toString().padStart(4, '0');
 					img.src = `/assets/video_frames/frame_${frameNumber}.jpg`;
 					images.push(img);

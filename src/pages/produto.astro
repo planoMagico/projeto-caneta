@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Button from '../components/Button.astro';
 import NotifyModal from '../components/NotifyModal.astro';
+import pen01Img from '../assets/catalog/pen-01-precision.webp';
 
 const product = {
 	code: 'AT-01',
@@ -9,7 +11,7 @@ const product = {
 	name: 'Artools Precision 01',
 	finish: 'Prata CNC',
 	status: 'Próximo lote em breve',
-	image: '/assets/catalog/pen-01-precision.jpg',
+	image: pen01Img,
 	summary:
 		'Usinada em bloco sólido de alumínio aeroespacial 6061-T6, a Precision 01 combina leveza extrema, equilíbrio neutro e uma ponta ultrafina de 0.3 mm para traços perfeitos em qualquer papel.',
 	highlights: [
@@ -47,9 +49,11 @@ const product = {
 				<!-- Left: Product Visual -->
 				<div class="lg:col-span-7 space-y-6">
 					<div class="relative aspect-[4/3] bg-stone-100 border border-stone-300 rounded-sm overflow-hidden">
-						<img
+						<Image
 							src={product.image}
 							alt={product.name}
+							loading="eager"
+							fetchpriority="high"
 							class="w-full h-full object-cover"
 						/>
 						<span
