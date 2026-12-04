@@ -152,9 +152,8 @@ const { productName, productCode = 'AT-01' } = Astro.props;
 		});
 	};
 
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', initNotifyModal);
-	} else {
-		initNotifyModal();
+	if (!window.__artoolsNotifyModalBound) {
+		window.__artoolsNotifyModalBound = true;
+		document.addEventListener('astro:page-load', initNotifyModal);
 	}
 </script>

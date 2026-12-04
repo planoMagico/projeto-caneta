@@ -18,7 +18,12 @@ const {
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
-<header class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+<header
+	class="fixed w-full z-50 top-0 transition-all duration-300"
+	id="navbar"
+	transition:persist="navbar"
+	transition:animate="none"
+>
 	<div class="absolute inset-0 bg-white/70 backdrop-blur-md border-b border-stone-200/50"></div>
 	<div class="max-w-[1440px] mx-auto px-6 py-4 relative flex justify-between items-center">
 		<!-- Minimalist Logo -->
@@ -36,6 +41,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 					return (
 						<a
 							href={link.href}
+							data-nav-link
 							aria-current={isActive ? 'page' : undefined}
 							class:list={[
 								'py-1 transition-colors border-b',
@@ -76,6 +82,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 					return (
 						<a
 							href={link.href}
+							data-mobile-nav-link
 							aria-current={isActive ? 'page' : undefined}
 							class:list={[
 								'py-1.5 transition-colors flex items-center gap-2',
@@ -84,7 +91,10 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 									: 'text-stone-500 hover:text-stone-900',
 							]}
 						>
-							{isActive && <span class="w-1.5 h-1.5 bg-stone-900 rounded-full" />}
+							<span
+								data-mobile-dot
+								class:list={['w-1.5 h-1.5 bg-stone-900 rounded-full', !isActive && 'hidden']}
+							/>
 							{link.label}
 						</a>
 					);
@@ -95,20 +105,69 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 </header>
 
 <script is:inline>
-	const initMobileMenu = () => {
-		const toggle = document.getElementById('mobile-menu-toggle');
-		const menu = document.getElementById('mobile-menu');
-		if (!toggle || !menu) return;
+	if (!window.__artoolsNavbarInitialized) {
+		window.__artoolsNavbarInitialized = true;
 
-		toggle.addEventListener('click', () => {
-			const isHidden = menu.classList.toggle('hidden');
-			toggle.setAttribute('aria-expanded', String(!isHidden));
+		const updateNavbarState = () => {
+			const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+
+			document.querySelectorAll('[data-nav-link]').forEach((link) => {
+				const href = link.getAttribute('href') || '';
+				const normalizedHref = href.replace(/\/+$/, '') || '/';
+				const isActive = !href.includes('#') && currentPath === normalizedHref;
+
+				link.classList.toggle('text-stone-900', isActive);
+				link.classList.toggle('border-stone-900', isActive);
+				link.classList.toggle('font-medium', isActive);
+				link.classList.toggle('text-stone-500', !isActive);
+				link.classList.toggle('border-transparent', !isActive);
+				if (isActive) {
+					link.setAttribute('aria-current', 'page');
+				} else {
+					link.removeAttribute('aria-current');
+				}
+			});
+
+			document.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+				const href = link.getAttribute('href') || '';
+				const normalizedHref = href.replace(/\/+$/, '') || '/';
+				const isActive = !href.includes('#') && currentPath === normalizedHref;
+				const dot = link.querySelector('[data-mobile-dot]');
+
+				link.classList.toggle('text-stone-900', isActive);
+				link.classList.toggle('font-medium', isActive);
+				link.classList.toggle('text-stone-500', !isActive);
+				if (dot) dot.classList.toggle('hidden', !isActive);
+				if (isActive) {
+					link.setAttribute('aria-current', 'page');
+				} else {
+					link.removeAttribute('aria-current');
+				}
+			});
+
+			const menu = document.getElementById('mobile-menu');
+			const toggle = document.getElementById('mobile-menu-toggle');
+			if (menu && toggle) {
+				menu.classList.add('hidden');
+				toggle.setAttribute('aria-expanded', 'false');
+			}
+		};
+
+		const bindMobileToggle = () => {
+			const toggle = document.getElementById('mobile-menu-toggle');
+			const menu = document.getElementById('mobile-menu');
+			if (!toggle || !menu || toggle.dataset.bound === 'true') return;
+
+			toggle.dataset.bound = 'true';
+			toggle.addEventListener('click', () => {
+				const isHidden = menu.classList.toggle('hidden');
+				toggle.setAttribute('aria-expanded', String(!isHidden));
+			});
+		};
+
+		document.addEventListener('astro:page-load', () => {
+			bindMobileToggle();
+			updateNavbarState();
 		});
-	};
-
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', initMobileMenu);
-	} else {
-		initMobileMenu();
 	}
 </script>

@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import Header, { type NavLink } from '../components/Header.astro';
 import Footer, { type FooterLink } from '../components/Footer.astro';
 
@@ -24,6 +25,7 @@ const {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<title>{title}</title>
+		<ClientRouter />
 
 		<!-- Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -89,9 +91,11 @@ const {
 	</head>
 
 	<body class="antialiased min-h-screen relative selection:bg-stone-800 selection:text-white">
-		<div class="noise-overlay"></div>
+		<div class="noise-overlay" transition:persist="noise-overlay"></div>
 		<Header navLinks={navLinks} />
-		<slot />
+		<div transition:animate="fade">
+			<slot />
+		</div>
 		<Footer footerLinks={footerLinks} />
 	</body>
 </html>
